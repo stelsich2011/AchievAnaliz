@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Ученики</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/users.css') }}" />
+  </head>
+  <body>
+    <nav>
+      <ul>
+        <li>
+          <a href="/" id="main">Главная</a>
+        </li>
+        {% if user %}
+        <li>
+          <a href="/profile/{{ user }}" id="myprofile">Моя страница</a>
+        </li>
+        {% else %}
+        <li>
+          <a href="login" id="myprofile">Войти</a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+    <h1 class="students">Ученики</h1>
+    <div class="students-container">
+      {% for user in users %}
+      <a class="student-card" href="/profile/{{ user['username'] }}">
+        <div class="student-name">
+          {{ user["name"] }} {{ user["lastname"] }}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </body>
+</html>

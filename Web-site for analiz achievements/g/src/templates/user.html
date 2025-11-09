@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Профиль {{ profile_owner }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/user.css') }}" />
+  </head>
+  <body>
+    <h1 class="profile-title">Профиль: {{ profile_owner }}</h1>
+    <nav>
+      <ul>
+        {% if profile_owner == current_user %}
+          <li>
+            <a href="/" class="menu" id="main">Главная</a>
+          </li>
+          <li>
+            <a href="/logout" class="btn-logout">Выйти из аккаунта</a>
+          </li>
+        {% else %}
+          <li>
+            <a href="/" id="main">Главная</a>
+          </li>
+          {% if current_user %}
+            <li>
+              <a href="/profile/{{ current_user }}" id="myprofile">Моя страница</a>
+            </li>
+          {% else %}
+            <li>
+              <a href="login" id="myprofile">Войти</a>
+            </li>
+          {% endif %}
+        {% endif %}
+      </ul>
+     </nav>
+    {% if profile_owner == current_user %}
+    <h2 class="addreward">Добавить награду</h2>
+    <form action="/add-reword" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="owner" value="{{ current_user }}" />
+      <div class="addach">
+        <label>Описание:</label>
+        <input class="input-box" type="text" name="name" required />
+      </div>
+      <div class="addimg">
+        <label>Фото:</label>
+        <input class="chooseimg" id="file-input" type="file" name="image" accept="image/*" required />
+        <label for="file-input" class="file-label">
+            <span class="default-text">Выберите фото</span>
+            <span class="selected-text">Фото выбрано</span>
+        </label>
+      </div>
+      <button class="sumbitadd" type="submit">Добавить</button>
+    </form>
+    {% endif %}
+    <h1 class="achname">Достижения</h1>
+    {% if rewords %}
+    <div class="rewards-container">
+      {% for reward in rewords %}
+      <div class="reward-card">
+        {% if profile_owner == current_user %}
+        <form action="/delete-reword/{{ reward.id }}" method="post" style="display: inline">
+          <button type="submit" class="delete-btn" onclick="return confirm('Удалить эту награду?')">
+            ×
+          </button>
+        </form>
+        <a href="/edit-reword/{{ reward.id }}" class="edit-btn">✎</a>
+        {% endif %}
+        {% if reward.image_path %}
+        <img src="/static/uploads/{{ reward.image_path }}" alt="{{ reward.name }}" class="reward-image" />
+        {% endif %}
+        <h3>{{ reward.name }}</h3>
+        <p>Владелец: {{ reward.owner }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="no-achievements">Нет достижений</p>
+    {% endif %}
+    </div>
+
+</html>

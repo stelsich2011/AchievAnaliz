@@ -1,0 +1,105 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "montserrat", sans-serif;
+}
+
+body {
+  display: block;
+  min-height: 100vh;
+  background: #ebf5ee;
+  padding-top: 10vh;
+}
+nav ul {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  list-style-type: none;
+  margin: 0;
+  padding: 0vh 0vh 0vh 3vh;
+  overflow: hidden;
+  background-color: #542344;
+}
+nav li {
+  float: left;
+  font-weight: 600;
+}
+nav li:last-child {
+  border-right: none;
+  float: right;
+}
+nav li a {
+  display: block;
+  color: #ebf5ee;
+  text-align: center;
+  padding: 3vh 2.5vh;
+  text-decoration: none;
+}
+nav li a:hover {
+  background-color: #36162c;
+  border-radius: 2vh;
+  box-shadow: 0 0.5vh 1vh rgba(0, 0, 0, 0.2);
+}
+.active {
+  background-color: #36162c;
+  border-radius: 2vh;
+}
+.edit-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.edit-title {
+  text-align: center;
+  color: #542344;
+  margin: 20px 0 30px 0;
+  font-size: 2rem;
+}
+.current-image {
+  max-width: 200px;
+  max-height: 150px;
+  display: block;
+  margin: 10px auto;
+  border-radius: 10px;
+  border: 2px solid #542344;
+}
+.buttons-container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 30px;
+}
+.cancel-btn {
+  display: inline-block;
+  color: white;
+  background-color: #542344;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  text-decoration: none;
+  text-align: center;
+}
+.cancel-btn:hover {
+  background-color: #36162c;
+}
+.chooseimg {
+  display: block;
+  margin: 1vh auto;
+  color: #ebf5ee;
+  background-color: #542344;
+  padding: 1vh 1vh;
+  border-radius: 2vh;
+  cursor: pointer;
+  font-size: 2.5vh;
+  text-align: center;
+  width: 90%;
+  max-width: 47vh;
+}
+.noimg {
+  text-align: center;
+  color: #542344;
+}

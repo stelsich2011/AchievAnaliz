@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Главная AchievAnaliz</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/main.css') }}" />
+  </head>
+  <body>
+    <nav>
+      <ul>
+        <li>
+          <a href="/" class="active" id="main">Главная</a>
+        </li>
+        {% if user %}
+        <li>
+          <a href="/profile/{{ user }}" id="myprofile">Моя страница</a>
+        </li>
+        {% else %}
+        <li>
+          <a href="login" id="myprofile">Войти</a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+    <div class="container">
+      <h1 class="profile-title">Классы</h1>
+      <div class="grades-container">
+        {% for grade in grades %}
+        <a class="grade-link" href="grade/{{ grade }}">{{ grade }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </body>
+</html>

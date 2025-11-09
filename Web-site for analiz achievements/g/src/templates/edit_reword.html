@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Редактирование достижения</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', path='/edit_reword.css') }}"
+    />
+  </head>
+  <body>
+    <nav>
+      <ul>
+        <li>
+          <a href="/" class="active" id="main">Главная</a>
+        </li>
+        {% if user %}
+        <li>
+          <a href="/profile/{{ user }}" id="myprofile">Моя страница</a>
+        </li>
+        {% else %}
+        <li>
+          <a href="login" id="myprofile">Войти</a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+
+    <div class="edit-container">
+      <h1 class="edit-title">Редактирование достижения</h1>
+
+      <form
+        action="/edit-reword/{{ reword.id }}"
+        method="post"
+        enctype="multipart/form-data"
+      >
+        <div class="addach">
+          <label>Описание:</label>
+          <input
+            class="input-box"
+            type="text"
+            name="name"
+            value="{{ reword.name }}"
+            required
+          />
+        </div>
+
+        <div class="addimg">
+          <label>Текущее фото:</label>
+          {% if reword.image_path %}
+          <img
+            src="/static/uploads/{{ reword.image_path }}"
+            alt="Текущее изображение"
+            class="current-image"
+          />
+          {% else %}
+          <p class="noimg">Фото отсутствует</p>
+          {% endif %}
+
+          <label>Новое фото (оставьте пустым, чтобы не менять):</label>
+          <input class="chooseimg" type="file" name="image" accept="image/*" />
+        </div>
+        <div class="buttons-container">
+          <button class="sumbitadd" type="submit">Сохранить изменения</button>
+          <a href="/profile/{{ current_user }}" class="cancel-btn">Отмена</a>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
